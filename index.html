@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجوزات السفر | احجز خدماتك بسهولة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&amp;display=swap');
+        
+        :root {
+            --primary: #0F766E;
+        }
+        
+        body {
+            font-family: 'Noto Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0F766E 0%, #134E4A 100%);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to left, #14B8A6, transparent);
+            border-radius: 3px;
+        }
+        
+        .form-card {
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        
+        .service-option {
+            transition: all 0.2s ease;
+        }
+        
+        .service-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+        
+        .input-focus:focus {
+            border-color: #14B8A6;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+            outline: none;
+        }
+        
+        .modern-btn {
+            background: linear-gradient(135deg, #0F766E 0%, #134E4A 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modern-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(15 118 110 / 0.3), 0 4px 6px -4px rgb(15 118 110 / 0.3);
+        }
+        
+        .modern-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .field-label {
+            font-weight: 600;
+            color: #134E4A;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .success-toast {
+            animation: slideUp 0.4s ease forwards;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .travel-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover .travel-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .date-input {
+            position: relative;
+        }
+        
+        .date-input::-webkit-calendar-picker-indicator {
+            filter: invert(0.5);
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navbar -->
+    <nav id="navbar" class="bg-white border-b border-gray-200 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-12 h-12 bg-teal-700 rounded-2xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-plane text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-3xl font-bold text-teal-800 tracking-tight">سفريات</span>
+                        <span class="text-3xl font-light text-teal-600">برو</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#services" class="text-gray-600 hover:text-teal-700 transition-colors">خدماتنا</a>
+                    <a href="#how" class="text-gray-600 hover:text-teal-700 transition-colors">كيف يعمل</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-teal-700 transition-colors">آراء العملاء</a>
+                </div>
+                
+                <div class="flex items-center gap-x-4">
+                    <a href="tel:+966500000000" 
+                       class="hidden sm:flex items-center gap-x-2 px-4 py-2.5 text-sm font-semibold text-teal-700 hover:bg-teal-50 rounded-2xl transition-colors">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>اتصل بنا</span>
+                    </a>
+                    
+                    <button onclick="document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-6 py-3 bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold rounded-2xl shadow-lg shadow-teal-700/30 transition-all active:scale-[0.985]">
+                        ابدأ الحجز
+                    </button>
+                    
+                    <!-- Mobile Menu -->
+                    <button class="md:hidden w-11 h-11 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-2xl" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <header class="hero-bg text-white">
+        <div class="max-w-7xl mx-auto px-6 pt-16 pb-20 md:pt-20 md:pb-24">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7">
+                    <div class="inline-flex items-center gap-x-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-3xl mb-6 text-sm font-medium">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span>أكثر من 15,000 حجز ناجح في 2025</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tighter mb-6">
+                        احجز رحلتك<br>القادمة بكل سهولة
+                    </h1>
+                    
+                    <p class="max-w-lg text-xl text-teal-100 mb-8 leading-relaxed">
+                        نموذج حجز احترافي يصل طلبك مباشرة إلى فريقنا. 
+                        استمتع بتجربة حجز سلسة وآمنة لجميع خدمات السفر.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth' })" 
+                                class="group px-9 py-4 bg-white text-teal-800 font-bold text-lg rounded-3xl flex items-center justify-center gap-x-3 shadow-xl hover:shadow-2xl transition-all active:scale-[0.985]">
+                            <span>ابدأ الحجز الآن</span>
+                            <i class="fas fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+                        </button>
+                        
+                        <button onclick="document.getElementById('how').scrollIntoView({ behavior: 'smooth' })" 
+                                class="px-8 py-4 border border-white/40 hover:bg-white/10 font-semibold rounded-3xl flex items-center gap-x-2 transition-all">
+                            <i class="fas fa-play mr-1"></i>
+                            <span>شاهد كيف يعمل</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-x-8 mt-10">
+                        <div class="flex -space-x-3">
+                            <div class="w-9 h-9 rounded-full border-2 border-white overflow-hidden ring-1 ring-white/50"><img src="https://picsum.photos/id/1011/36/36" class="w-full h-full object-cover" alt=""></div>
+                            <div class="w-9 h-9 rounded-full border-2 border-white overflow-hidden ring-1 ring-white/50"><img src="https://picsum.photos/id/1005/36/36" class="w-full h-full object-cover" alt=""></div>
+                            <div class="w-9 h-9 rounded-full border-2 border-white overflow-hidden ring-1 ring-white/50"><img src="https://picsum.photos/id/1009/36/36" class="w-full h-full object-cover" alt=""></div>
+                        </div>
+                        <div class="text-sm">
+                            <span class="font-semibold">انضم إلى +٢٨ ألف عميل سعيد</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Stats / Trust -->
+                <div class="md:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8">
+                        <div class="grid grid-cols-3 gap-6 text-center">
+                            <div>
+                                <div class="text-4xl font-extrabold tracking-tighter">98%</div>
+                                <div class="text-teal-200 text-sm mt-1">معدل الرضا</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-extrabold tracking-tighter">24</div>
+                                <div class="text-teal-200 text-sm mt-1">ساعة رد</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-extrabold tracking-tighter">120+</div>
+                                <div class="text-teal-200 text-sm mt-1">وجهة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Trust Bar -->
+    <div class="border-b bg-white">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <div class="flex flex-wrap justify-center md:justify-between items-center gap-x-8 gap-y-4 opacity-75">
+                <div class="flex items-center gap-x-2 text-sm font-medium">
+                    <i class="fas fa-shield-alt text-emerald-600"></i>
+                    <span>دفع آمن 100%</span>
+                </div>
+                <div class="flex items-center gap-x-2 text-sm font-medium">
+                    <i class="fas fa-headset text-emerald-600"></i>
+                    <span>دعم على مدار الساعة</span>
+                </div>
+                <div class="flex items-center gap-x-2 text-sm font-medium">
+                    <i class="fas fa-sync text-emerald-600"></i>
+                    <span>إلغاء مجاني خلال 24 ساعة</span>
+                </div>
+                <div class="flex items-center gap-x-2 text-sm font-medium">
+                    <i class="fas fa-globe text-emerald-600"></i>
+                    <span>تغطية عالمية</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Services Section -->
+    <section id="services" class="max-w-7xl mx-auto px-6 py-16 md:py-20">
+        <div class="text-center mb-12">
+            <span class="inline-block px-5 py-1.5 bg-teal-100 text-teal-700 text-xs font-bold tracking-[1.5px] rounded-3xl mb-4">خدماتنا المتكاملة</span>
+            <h2 class="text-4xl font-extrabold tracking-tight text-gray-900">كل ما تحتاجه لرحلة مثالية</h2>
+            <p class="mt-3 max-w-md mx-auto text-gray-600">اختر الخدمة التي تناسب احتياجاتك ودعنا نهتم بالباقي</p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Service 1 -->
+            <div class="service-card bg-white border border-gray-100 rounded-3xl p-7 group hover:border-teal-200 transition-all">
+                <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition-colors">
+                    <i class="fas fa-hotel text-3xl text-teal-700 group-hover:text-white transition-colors travel-icon"></i>
+                </div>
+                <h3 class="font-bold text-2xl mb-2">حجز الفنادق</h3>
+                <p class="text-gray-600 text-[15px] leading-relaxed">أفضل الفنادق والمنتجعات بأسعار تنافسية مع إمكانية الإلغاء المجاني.</p>
+                <div class="mt-5 text-teal-700 text-sm font-semibold flex items-center gap-x-1">
+                    <span>استكشف الخيارات</span> <i class="fas fa-chevron-left text-xs"></i>
+                </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="service-card bg-white border border-gray-100 rounded-3xl p-7 group hover:border-teal-200 transition-all">
+                <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition-colors">
+                    <i class="fas fa-plane text-3xl text-teal-700 group-hover:text-white transition-colors travel-icon"></i>
+                </div>
+                <h3 class="font-bold text-2xl mb-2">تذاكر الطيران</h3>
+                <p class="text-gray-600 text-[15px] leading-relaxed">أفضل الأسعار على الرحلات الداخلية والدولية مع مرونة في التواريخ.</p>
+                <div class="mt-5 text-teal-700 text-sm font-semibold flex items-center gap-x-1">
+                    <span>استكشف الخيارات</span> <i class="fas fa-chevron-left text-xs"></i>
+                </div>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="service-card bg-white border border-gray-100 rounded-3xl p-7 group hover:border-teal-200 transition-all">
+                <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition-colors">
+                    <i class="fas fa-car text-3xl text-teal-700 group-hover:text-white transition-colors travel-icon"></i>
+                </div>
+                <h3 class="font-bold text-2xl mb-2">تأجير السيارات</h3>
+                <p class="text-gray-600 text-[15px] leading-relaxed">سيارات فاخرة واقتصادية مع تأمين شامل وتوصيل مجاني في المطار.</p>
+                <div class="mt-5 text-teal-700 text-sm font-semibold flex items-center gap-x-1">
+                    <span>استكشف الخيارات</span> <i class="fas fa-chevron-left text-xs"></i>
+                </div>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="service-card bg-white border border-gray-100 rounded-3xl p-7 group hover:border-teal-200 transition-all">
+                <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition-colors">
+                    <i class="fas fa-map-marked-alt text-3xl text-teal-700 group-hover:text-white transition-colors travel-icon"></i>
+                </div>
+                <h3 class="font-bold text-2xl mb-2">البرامج السياحية</h3>
+                <p class="text-gray-600 text-[15px] leading-relaxed">برامج سياحية مصممة خصيصاً لك مع مرشدين محليين وتجارب فريدة.</p>
+                <div class="mt-5 text-teal-700 text-sm font-semibold flex items-center gap-x-1">
+                    <span>استكشف الخيارات</span> <i class="fas fa-chevron-left text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Booking Form Section -->
+    <section id="booking-form-section" class="bg-gradient-to-b from-white to-gray-50 py-16 md:py-20 border-t">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-10">
+                <span class="px-4 py-1 bg-teal-100 text-teal-700 text-xs font-extrabold tracking-widest rounded-3xl">نموذج الحجز السريع</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter mt-3 text-gray-900">أرسل طلب حجزك الآن</h2>
+                <p class="mt-3 text-lg text-gray-600 max-w-md mx-auto">املأ البيانات أدناه وسيصل طلبك مباشرة إلى بريدنا الإلكتروني</p>
+            </div>
+            
+            <!-- Form Card -->
+            <div class="form-container border border-gray-100 shadow-2xl max-w-3xl mx-auto">
+                <div class="px-8 md:px-10 pt-9 pb-10">
+                    <form id="bookingForm" class="space-y-7">
+                        
+                        <!-- Personal Info -->
+                        <div>
+                            <h4 class="font-bold text-xl mb-5 flex items-center gap-x-3 text-teal-800">
+                                <i class="fas fa-user-circle text-2xl"></i> 
+                                <span>البيانات الشخصية</span>
+                            </h4>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <!-- Full Name -->
+                                <div>
+                                    <label class="field-label" for="fullName">الاسم الكامل <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i class="fas fa-user absolute right-4 top-4 text-gray-400"></i>
+                                        <input type="text" id="fullName" name="fullName" required 
+                                               class="input-focus w-full border border-gray-300 focus:border-teal-500 rounded-2xl py-3.5 px-12 text-lg placeholder:text-gray-400"
+                                               placeholder="مثال: أحمد محمد العتيبي">
+                                    </div>
+                                </div>
+                                
+                                <!-- Phone -->
+                                <div>
+                                    <label class="field-label" for="phone">رقم الهاتف <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i class="fas fa-phone absolute right-4 top-4 text-gray-400"></i>
+                                        <input type="tel" id="phone" name="phone" required 
+                                               class="input-focus w-full border border-gray-300 focus:border-teal-500 rounded-2xl py-3.5 px-12 text-lg placeholder:text-gray-400"
+                                               placeholder="05xxxxxxxx">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="mt-5">
+                                <label class="field-label" for="email">البريد الإلكتروني <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fas fa-envelope absolute right-4 top-4 text-gray-400"></i>
+                                    <input type="email" id="email" name="email" required 
+                                           class="input-focus w-full border border-gray-300 focus:border-teal-500 rounded-2xl py-3.5 px-12 text-lg placeholder:text-gray-400"
+                                           placeholder="example@email.com">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Trip Dates -->
+                        <div>
+                            <h4 class="font-bold text-xl mb-5 flex items-center gap-x-3 text-teal-800">
+                                <i class="fas fa-calendar-alt text-2xl"></i> 
+                                <span>تواريخ الرحلة</span>
+                            </h4>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <!-- Check-in -->
+                                <div>
+                                    <label class="field-label" for="checkin">تاريخ الدخول <span class="text-red-500">*</span></label>
+                                    <div class="relative date-input">
+                                        <i class="fas fa-calendar-check absolute right-4 top-4 text-gray-400"></i>
+                                        <input type="date" id="checkin" name="checkin" required 
+                                               class="input-focus w-full border border-gray-300 focus:border-teal-500 rounded-2xl py-3.5 px-12 text-lg">
+                                    </div>
+                                </div>
+                                
+                                <!-- Check-out -->
+                                <div>
+                                    <label class="field-label" for="checkout">تاريخ المغادرة <span class="text-red-500">*</span></label>
+                                    <div class="relative date-input">
+                                        <i class="fas fa-calendar-times absolute right-4 top-4 text-gray-400"></i>
+                                        <input type="date" id="checkout" name="checkout" required 
+                                               class="input-focus w-full border border-gray-300 focus:border-teal-500 rounded-2xl py-3.5 px-12 text-lg">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Type -->
+                        <div>
+                            <h4 class="font-bold text-xl mb-5 flex items-center gap-x-3 text-teal-800">
+                                <i class="fas fa-concierge-bell text-2xl"></i> 
+                                <span>نوع الخدمة المطلوبة</span>
+                            </h4>
+                            
+                            <div class="relative">
+                                <i class="fas fa-list-check absolute right-5 top-[17px] text-gray-400 text-lg z-10"></i>
+                                <select id="serviceType" name="serviceType" required 
+                                        class="input-focus w-full border border-gray-300 focus:border-teal-500 rounded-2xl py-[17px] px-14 text-lg appearance-none bg-white cursor-pointer">
+                                    <option value="" disabled selected>اختر نوع الخدمة...</option>
+                                    <option value="حجز فندق">🛏️ حجز فندق</option>
+                                    <option value="حجز تذكرة طيران">✈️ حجز تذكرة طيران</option>
+                                    <option value="حجز سيارة">🚗 حجز سيارة / تأجير</option>
+                                    <option value="حجز برنامج سياحي">🗺️ حجز برنامج سياحي متكامل</option>
+                                </select>
+                                <i class="fas fa-chevron-down absolute left-5 top-[19px] text-gray-400 pointer-events-none"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Details -->
+                        <div>
+                            <label class="field-label" for="details">تفاصيل إضافية أو ملاحظات خاصة</label>
+                            <textarea id="details" name="details" rows="4" 
+                                      class="input-focus w-full border border-gray-300 focus:border-teal-500 rounded-3xl py-4 px-5 text-lg resize-y min-h-[110px]"
+                                      placeholder="مثال: أحتاج غرفة مطلة على البحر، أو رحلة عائلية، أو سيارة دفع رباعي..."></textarea>
+                            <p class="text-xs text-gray-500 mt-1.5 px-1">يمكنك كتابة أي طلبات خاصة أو تفاصيل تساعدنا في تلبية احتياجاتك بشكل أفضل.</p>
+                        </div>
+                        
+                        <!-- Terms -->
+                        <div class="flex items-start gap-x-3 pt-2">
+                            <input type="checkbox" id="terms" required class="mt-1.5 accent-teal-700 w-4 h-4">
+                            <label for="terms" class="text-sm text-gray-600 leading-snug">
+                                أوافق على <a href="#" class="text-teal-700 hover:underline font-medium">الشروط والأحكام</a> وسياسة الخصوصية، وأؤكد أن جميع البيانات المدخلة صحيحة.
+                            </label>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="pt-3">
+                            <button type="submit" 
+                                    class="modern-btn w-full py-[17px] text-white font-extrabold text-xl rounded-3xl flex items-center justify-center gap-x-3 shadow-xl active:scale-[0.985] transition-all">
+                                <span id="submitText">إرسال طلب الحجز</span>
+                                <i class="fas fa-paper-plane" id="submitIcon"></i>
+                            </button>
+                            
+                            <p class="text-center text-xs text-gray-500 mt-4">
+                                سيتم إرسال طلبك مباشرة إلى بريدنا الإلكتروني بدون الحاجة لفتح أي تطبيق بريد
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Trust note -->
+            <div class="text-center mt-6">
+                <div class="inline-flex items-center gap-x-2 text-sm text-gray-500">
+                    <i class="fas fa-lock text-emerald-600"></i>
+                    <span>بياناتك محمية ومشفرة</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How it works -->
+    <section id="how" class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-extrabold tracking-tight">كيف يعمل النظام؟</h2>
+            <p class="text-gray-600 mt-2">ثلاث خطوات بسيطة تفصلك عن رحلتك المثالية</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-7">
+            <div class="bg-white border border-gray-100 rounded-3xl p-8 text-center">
+                <div class="mx-auto w-16 h-16 bg-teal-100 text-teal-700 flex items-center justify-center rounded-2xl mb-6 text-3xl font-black">١</div>
+                <h3 class="font-bold text-2xl mb-3">املأ النموذج</h3>
+                <p class="text-gray-600">أدخل بياناتك وتفاصيل الرحلة المطلوبة في أقل من دقيقتين.</p>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-3xl p-8 text-center">
+                <div class="mx-auto w-16 h-16 bg-teal-100 text-teal-700 flex items-center justify-center rounded-2xl mb-6 text-3xl font-black">٢</div>
+                <h3 class="font-bold text-2xl mb-3">نستلم طلبك فوراً</h3>
+                <p class="text-gray-600">يصل الطلب مباشرة إلى فريق الحجوزات عبر البريد الإلكتروني.</p>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-3xl p-8 text-center">
+                <div class="mx-auto w-16 h-16 bg-teal-100 text-teal-700 flex items-center justify-center rounded-2xl mb-6 text-3xl font-black">٣</div>
+                <h3 class="font-bold text-2xl mb-3">نؤكد الحجز</h3>
+                <p class="text-gray-600">نتواصل معك خلال ساعات قليلة لتأكيد الحجز وإتمام الدفع.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section id="testimonials" class="bg-white border-t py-16 md:py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-extrabold tracking-tight">ماذا يقول عملاؤنا؟</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 border border-gray-100 p-7 rounded-3xl">
+                    <div class="flex gap-x-1 text-amber-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="italic text-gray-700">"خدمة ممتازة وسريعة جداً. حجزت فندق في دبي وتم التأكيد خلال ساعة واحدة فقط."</p>
+                    <div class="mt-5 flex items-center gap-x-3">
+                        <div class="w-9 h-9 rounded-full overflow-hidden"><img src="https://picsum.photos/id/1005/36/36" alt=""></div>
+                        <div><span class="font-semibold">سارة الشمري</span><br><span class="text-xs text-gray-500">الرياض - يناير 2026</span></div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 border border-gray-100 p-7 rounded-3xl">
+                    <div class="flex gap-x-1 text-amber-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="italic text-gray-700">"أفضل تجربة حجز مررت بها. البرنامج السياحي كان مخصصاً بشكل رائع لعائلتي."</p>
+                    <div class="mt-5 flex items-center gap-x-3">
+                        <div class="w-9 h-9 rounded-full overflow-hidden"><img src="https://picsum.photos/id/1012/36/36" alt=""></div>
+                        <div><span class="font-semibold">خالد العتيبي</span><br><span class="text-xs text-gray-500">جدة - ديسمبر 2025</span></div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 border border-gray-100 p-7 rounded-3xl">
+                    <div class="flex gap-x-1 text-amber-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="italic text-gray-700">"حجزت تذكرة طيران و سيارة في نفس الوقت. كل شيء تم بسلاسة تامة وأسعار رائعة."</p>
+                    <div class="mt-5 flex items-center gap-x-3">
+                        <div class="w-9 h-9 rounded-full overflow-hidden"><img src="https://picsum.photos/id/1009/36/36" alt=""></div>
+                        <div><span class="font-semibold">نورة الحربي</span><br><span class="text-xs text-gray-500">الدمام - فبراير 2026</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Footer -->
+    <div class="bg-teal-900 text-white">
+        <div class="max-w-5xl mx-auto px-6 py-14 text-center">
+            <h3 class="text-3xl font-extrabold tracking-tight">جاهز لبدء رحلتك؟</h3>
+            <p class="mt-2 text-teal-200 max-w-md mx-auto">املأ النموذج أعلاه الآن ودعنا نهتم بكل التفاصيل</p>
+            
+            <button onclick="document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth' })" 
+                    class="mt-7 px-10 py-4 bg-white text-teal-900 font-extrabold rounded-3xl inline-flex items-center gap-x-3 active:scale-95 transition-all">
+                <span>ابدأ الحجز مجاناً</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-white border-t py-10">
+        <div class="max-w-7xl mx-auto px-6 text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center gap-y-4">
+            <div>© 2026 سفريات برو. جميع الحقوق محفوظة.</div>
+            <div class="flex gap-x-5">
+                <a href="#" class="hover:text-gray-700 transition-colors">سياسة الخصوصية</a>
+                <a href="#" class="hover:text-gray-700 transition-colors">الشروط والأحكام</a>
+                <a href="#" class="hover:text-gray-700 transition-colors">اتصل بنا</a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-6">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl">
+            <div class="mx-auto w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mb-6">
+                <i class="fas fa-check-circle text-emerald-600 text-5xl"></i>
+            </div>
+            <h3 class="text-3xl font-extrabold text-gray-900 mb-2">تم إرسال طلبك بنجاح!</h3>
+            <p class="text-gray-600 leading-relaxed">شكراً لك. تم إرسال طلبك مباشرة إلى فريقنا عبر البريد الإلكتروني. سنتواصل معك خلال ساعات قليلة لتأكيد الحجز وإتمام الإجراءات.</p>
+            
+            <div class="mt-7 flex flex-col gap-y-3">
+                <button onclick="closeSuccessModal()" 
+                        class="w-full py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-bold rounded-2xl transition-all">
+                    حسناً، فهمت
+                </button>
+                <button onclick="resetFormAndClose()" 
+                        class="w-full py-3 text-gray-600 hover:text-gray-800 font-medium transition-colors">
+                    إرسال طلب جديد
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tailwind Script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#14b8a6');
+        }
+        
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('nav-scrolled', 'bg-white/95', 'backdrop-blur-lg');
+                } else {
+                    navbar.classList.remove('nav-scrolled', 'bg-white/95', 'backdrop-blur-lg');
+                }
+            });
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const nav = document.querySelector('nav');
+            const existingMenu = document.getElementById('mobile-menu');
+            
+            if (existingMenu) {
+                existingMenu.remove();
+                return;
+            }
+            
+            const mobileMenu = document.createElement('div');
+            mobileMenu.id = 'mobile-menu';
+            mobileMenu.className = 'md:hidden absolute top-[80px] left-0 right-0 bg-white border-b shadow-xl z-50 px-6 py-6';
+            mobileMenu.innerHTML = `
+                <div class="flex flex-col gap-y-1 text-base font-medium">
+                    <a href="#services" class="py-3 px-4 hover:bg-gray-100 rounded-2xl">خدماتنا</a>
+                    <a href="#how" class="py-3 px-4 hover:bg-gray-100 rounded-2xl">كيف يعمل</a>
+                    <a href="#testimonials" class="py-3 px-4 hover:bg-gray-100 rounded-2xl">آراء العملاء</a>
+                    <div class="h-px bg-gray-100 my-2"></div>
+                    <a href="tel:+966500000000" class="py-3 px-4 flex items-center gap-x-3 text-teal-700">
+                        <i class="fas fa-phone"></i> اتصل بنا
+                    </a>
+                </div>
+            `;
+            nav.appendChild(mobileMenu);
+            
+            // Close when clicking links
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.remove());
+            });
+        }
+        
+        // Form handling - Send email DIRECTLY via Formspree (no need for customer to open their email client)
+        function initBookingForm() {
+            const form = document.getElementById('bookingForm');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const submitText = document.getElementById('submitText');
+            const submitIcon = document.getElementById('submitIcon');
+            
+            // ========================================================
+            // IMPORTANT SETUP INSTRUCTIONS - يرجى قراءة هذا جيداً
+            // ========================================================
+            // 1. اذهب إلى https://formspree.io وقم بالتسجيل (مجاني)
+            // 2. أنشئ نموذج جديد (New Form)
+            // 3. في إعدادات النموذج، حدد بريدك الإلكتروني الذي تريد استلام الطلبات عليه
+            // 4. انسخ رابط النقطة النهائية (Endpoint) مثل: https://formspree.io/f/abc123xyz
+            // 5. الصق الرابط أدناه بدلاً من YOUR_FORM_ID_HERE
+            // ========================================================
+            const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwvywgdv';   // ←←← غيّر هذا إلى رابط Formspree الخاص بك
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkin').setAttribute('min', today);
+            document.getElementById('checkout').setAttribute('min', today);
+            
+            // Date validation
+            const checkinInput = document.getElementById('checkin');
+            const checkoutInput = document.getElementById('checkout');
+            
+            checkinInput.addEventListener('change', function() {
+                if (this.value) {
+                    checkoutInput.setAttribute('min', this.value);
+                }
+            });
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values for validation and subject
+                const fullName = document.getElementById('fullName').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const checkin = document.getElementById('checkin').value;
+                const checkout = document.getElementById('checkout').value;
+                const serviceType = document.getElementById('serviceType').value;
+                const details = document.getElementById('details').value.trim() || 'لا توجد تفاصيل إضافية';
+                
+                // Basic validation
+                if (!fullName || !phone || !email || !checkin || !checkout || !serviceType) {
+                    alert('يرجى ملء جميع الحقول المطلوبة');
+                    return;
+                }
+                
+                // Show loading state
+                submitText.textContent = 'جاري الإرسال...';
+                submitIcon.classList.remove('fa-paper-plane');
+                submitIcon.classList.add('fa-spinner', 'fa-spin');
+                submitBtn.disabled = true;
+                
+                // Prepare FormData - automatically includes all form inputs with their 'name' attributes
+                const formData = new FormData(form);
+                
+                // Add Formspree special fields for better email formatting
+                formData.append('_subject', `طلب حجز جديد - ${serviceType} | ${fullName}`);
+                formData.append('_replyto', email);  // Allows you to reply directly to the customer
+                
+                // Send the data to Formspree (this sends the email directly to YOUR inbox)
+                fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Success - email sent directly to you!
+                        showSuccessModal();
+                        // form.reset(); // Uncomment if you want to clear the form after success
+                    } else {
+                        // Handle Formspree errors (e.g. validation or spam)
+                        response.json().then(data => {
+                            if (data && data.errors) {
+                                const errorMessages = data.errors.map(err => err.message).join('، ');
+                                alert('خطأ في الإرسال: ' + errorMessages);
+                            } else {
+                                alert('حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة عبر الهاتف.');
+                            }
+                        }).catch(() => {
+                            alert('حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.');
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Network error:', error);
+                    alert('تعذر الاتصال بالخادم. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى. إذا استمر الخطأ، تواصل معنا مباشرة.');
+                })
+                .finally(() => {
+                    // Always reset the button state
+                    submitText.textContent = 'إرسال طلب الحجز';
+                    submitIcon.classList.remove('fa-spinner', 'fa-spin');
+                    submitIcon.classList.add('fa-paper-plane');
+                    submitBtn.disabled = false;
+                });
+            });
+            
+            // Real-time date validation feedback
+            checkoutInput.addEventListener('change', function() {
+                if (checkinInput.value && this.value < checkinInput.value) {
+                    this.setCustomValidity('تاريخ المغادرة يجب أن يكون بعد تاريخ الدخول');
+                    this.reportValidity();
+                } else {
+                    this.setCustomValidity('');
+                }
+            });
+        }
+        
+        function showSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Close on outside click
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    closeSuccessModal();
+                }
+            };
+        }
+        
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        function resetFormAndClose() {
+            const form = document.getElementById('bookingForm');
+            form.reset();
+            closeSuccessModal();
+            
+            // Scroll back to form
+            setTimeout(() => {
+                document.getElementById('booking-form-section').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 300);
+        }
+        
+        // Keyboard accessibility
+        function initKeyboardSupport() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('successModal');
+                    if (!modal.classList.contains('hidden')) {
+                        closeSuccessModal();
+                    }
+                }
+            });
+        }
+        
+        // Initialize everything
+        function initializeApp() {
+            initializeTailwind();
+            initNavbar();
+            initBookingForm();
+            initKeyboardSupport();
+            
+            // Optional: Pre-fill for testing (remove in production)
+            // document.getElementById('fullName').value = 'أحمد خالد العتيبي';
+            // document.getElementById('phone').value = '0551234567';
+            // document.getElementById('email').value = 'ahmed@example.com';
+            
+            console.log('%c[سفريات برو] صفحة الهبوط جاهزة للاستخدام', 'color:#14b8a6');
+        }
+        
+        // Boot the application
+        window.onload = initializeApp;
+        
+        // Make functions available globally if needed
+        window.toggleMobileMenu = toggleMobileMenu;
+    </script>
+</body>
+</html>
